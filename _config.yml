@@ -2,13 +2,15 @@
 #      Main Configs       #
 # ----------------------- #
 
-url: http://eugenezhulenev.com
+url: https://ezhulenev.com
+# Keep existing Atom and Disqus identifiers stable across domain changes.
+identifier_base: http://eugenezhulenev.com
 title: Eugene Zhulenev
 site.email: eugene.zhulenev@gmail.com
-subtitle: Working on a Tensorflow at Google Brain
+subtitle: Scaling JAX and XLA for model training at Amazon Frontier Model Research
 author: Eugene Zhulenev
 simple_search: https://www.google.com/search
-description: My contribution to opensource
+description: I build compilers and runtimes for AI training and inference, with a focus on scaling JAX and XLA at Amazon Frontier Model Research.
 keywords: scala,scalaz,scalaz-stream,big data,spark,cassanrda,hbase,hadoop,machine learning
 
 # Default date format is "ordinal" (resulting in "July 22nd 2007")
@@ -59,7 +61,7 @@ kramdown:
 
 paginate: 10          # Posts per page on the blog index
 pagination_dir: blog  # Directory base for pagination URLs eg. /blog/page/2/
-recent_posts: 5       # Posts in the sidebar Recent Posts section
+recent_posts: 5       # Maximum number of posts in the sidebar
 excerpt_link: "Read on &rarr;"  # "Continue reading" link text at the bottom of excerpted articles
 
 titlecase: true       # Converts page and post titles to titlecase
@@ -111,7 +113,7 @@ disqus_show_comment_count: true
 disqus_developer: 0
 
 # Google Analytics
-google_analytics_tracking_id: UA-49585535-1
+google_analytics_tracking_id:
 
 # Facebook Like
 facebook_like: false

@@ -9,8 +9,9 @@
       <p class="meta">
         {% include post/date.html %}{{ time }}
         {% if site.disqus_short_name and page.comments != false and post.comments != false and site.disqus_show_comment_count == true %}
+           {% if index %}{% assign entry = post %}{% else %}{% assign entry = page %}{% endif %}
            | <a href="{% if index %}{{ root_url }}{{ post.url }}{% endif %}#disqus_thread"
-             data-disqus-identifier="{% if post.meta.disqus_id %}{{ post.meta.disqus_id }}{% else %}{{ site.url }}{{ post.url }}{% endif %}">Comments</a>
+             data-disqus-identifier="{% if entry.meta.disqus_id %}{{ entry.meta.disqus_id }}{% else %}{{ site.identifier_base }}{{ entry.url }}{% endif %}">Comments</a>
         {% endif %}
       </p>
     {% endunless %}
