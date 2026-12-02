@@ -5,11 +5,13 @@
 <!--[if (gt IE 8)|(gt IEMobile 7)|!(IEMobile)|!(IE)]><!--><html class="no-js" lang="en"><!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  <title>Engineering Machine Learning and Predictive Modeling - Eugene Zhulenev</title>
+  
+  <title>Scaling JAX and XLA for model training at Amazon Frontier Model Research</title>
+  
+  
   <meta name="author" content="Eugene Zhulenev">
 
-  
-  <meta name="description" content="This post is a Scala version of Haskell Type-Level Instant Insanity by Conrad Parker This post shows an implementation of Instant Insanity puzzle &hellip;">
+  <meta name="description" content="I build compilers and runtimes for AI training and inference, with a focus on scaling JAX and XLA at Amazon Frontier Model Research.">
   
 
   <!-- http://t.co/dKP3o1e -->
@@ -18,7 +20,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   
-  <link rel="canonical" href="http://eugenezhulenev.com">
+  <link rel="canonical" href="https://ezhulenev.com/">
   <link href="/favicon.png" rel="icon">
   <link href="/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css">
   <link href="/atom.xml" rel="alternate" title="Eugene Zhulenev" type="application/atom+xml">
@@ -31,37 +33,6 @@
 <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,700' rel='stylesheet' type='text/css'>
 
   
-  <script type="text/javascript">
-    var _gaq = _gaq || [];
-    _gaq.push(['_setAccount', 'UA-49585535-1']);
-    _gaq.push(['_trackPageview']);
-
-    (function() {
-      var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
-      ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
-      var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
-    })();
-  </script>
-
-  <script>
-    $(document).ready(function(){
-      $('a#github').attr('target','_blank');
-      $('a#github').on('click', function() {
-         _gaq.push(['_trackEvent', 'ContactMe', 'Click', 'Github']);
-      });
-
-      $('a#linkedin').attr('target','_blank');
-      $('a#linkedin').on('click', function() {
-         _gaq.push(['_trackEvent', 'ContactMe', 'Click', 'LinkedIn']);
-       });
-
-      $('a#twitter').attr('target','_blank');
-      $('a#twitter').on('click', function() {
-         _gaq.push(['_trackEvent', 'ContactMe', 'Click', 'Twitter']);
-      });
-     });
-  </script>
-
 
 </head>
 
@@ -69,7 +40,7 @@
   <header role="banner"><hgroup>
   <h1><a href="/">Eugene Zhulenev</a></h1>
   
-    <h2>Working on a Tensorflow at Google Brain</h2>
+    <h2>Scaling JAX and XLA for model training at Amazon Frontier Model Research</h2>
   
 </hgroup>
 
@@ -117,6 +88,7 @@
 
 <time datetime="2017-04-26T10:15:16-07:00" pubdate data-updated="true">Apr 26<span>th</span>, 2017</time>
         
+           
            | <a href="/blog/2017/04/26/type-level-instant-insanity-in-scala/#disqus_thread"
              data-disqus-identifier="http://eugenezhulenev.com/blog/2017/04/26/type-level-instant-insanity-in-scala/">Comments</a>
         
@@ -165,374 +137,6 @@ stacks the cubes one at a time, trying each possible orientation of each cube.</
       
   <header>
     
-      <h1 class="entry-title"><a href="/blog/2015/09/16/spark-ml-for-big-and-small-data/">Optimizing Spark Machine Learning for Small Data</a></h1>
-    
-    
-      <p class="meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2015-09-16T07:04:25-07:00" pubdate data-updated="true">Sep 16<span>th</span>, 2015</time>
-        
-           | <a href="/blog/2015/09/16/spark-ml-for-big-and-small-data/#disqus_thread"
-             data-disqus-identifier="http://eugenezhulenev.com/blog/2015/09/16/spark-ml-for-big-and-small-data/">Comments</a>
-        
-      </p>
-    
-  </header>
-
-
-  <div class="entry-content"><blockquote>
-  <p><strong>Update 2015-10-08</strong>: Optimization “hack” described in this post still works, however we don’t use it in production anymore. 
-With careful parallelism config, overhead introduced by distributed models is negligible.</p>
-</blockquote>
-
-<p>You’ve all probably already know how awesome is Spark for doing Machine Learning on Big Data. However I’m pretty sure
-no one told you how bad (slow) it can be on Small Data. </p>
-
-<p>As I mentioned in my <a href="/blog/2015/09/09/audience-modeling-with-spark-ml-pipelines">previous post</a>, we
-extensively use Spark for doing machine learning and audience modeling. It turned out that in some cases, for example when
-we are starting optimization for new client/campaign we simply don’t have enough positive examples to construct big enough dataset, so that
-using Spark would make sense.</p>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2015/09/16/spark-ml-for-big-and-small-data/">Read on &rarr;</a>
-    </footer>
-  
-
-
-    </article>
-  
-  
-    <article>
-      
-  <header>
-    
-      <h1 class="entry-title"><a href="/blog/2015/09/09/audience-modeling-with-spark-ml-pipelines/">Audience Modeling With Spark ML Pipelines</a></h1>
-    
-    
-      <p class="meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2015-09-09T06:04:25-07:00" pubdate data-updated="true">Sep 9<span>th</span>, 2015</time>
-        
-           | <a href="/blog/2015/09/09/audience-modeling-with-spark-ml-pipelines/#disqus_thread"
-             data-disqus-identifier="http://eugenezhulenev.com/blog/2015/09/09/audience-modeling-with-spark-ml-pipelines/">Comments</a>
-        
-      </p>
-    
-  </header>
-
-
-  <div class="entry-content"><p>At <a href="http://collective.com">Collective</a> we are heavily relying on machine learning and predictive modeling to 
-run digital advertising business. All decisions about what ad to show at this particular time to this particular user
-are made by machine learning models (some of them are real time, and some of them are offline).</p>
-
-<p>We have a lot of projects that uses machine learning, common name for all of them can be <strong>Audience Modeling</strong>, as they
-all are trying to predict audience conversion (<em>CTR, Viewability Rate, etc…</em>) based on browsing history, behavioral segments and other type of 
-predictors.</p>
-
-<p>For most of new development we use <a href="https://spark.apache.org">Spark</a> and <a href="https://spark.apache.org/mllib/">Spark MLLib</a>. It is a awesome project,
-however we found that some nice tools/libraries that are widely used for example in R are missing in Spark. In order to add missing
-features that we would really like to have in Spark, we created <a href="https://github.com/collectivemedia/spark-ext">Spark Ext</a> - Spark Extensions
-Library. </p>
-
-<blockquote>
-  <p>Spark Ext on Github: <a href="https://github.com/collectivemedia/spark-ext">https://github.com/collectivemedia/spark-ext</a></p>
-</blockquote>
-
-<p>I’m going to show simple example of combining <a href="https://github.com/collectivemedia/spark-ext">Spark Ext</a> with Spark ML pipelines for predicting user conversions based geo and browsing history data.</p>
-
-<blockquote>
-  <p>Spark ML pipeline example: <a href="https://github.com/collectivemedia/spark-ext/blob/master/sparkext-example/src/main/scala/com/collective/sparkext/example/SparkMlExtExample.scala">SparkMlExtExample.scala</a></p>
-</blockquote>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2015/09/09/audience-modeling-with-spark-ml-pipelines/">Read on &rarr;</a>
-    </footer>
-  
-
-
-    </article>
-  
-  
-    <article>
-      
-  <header>
-    
-      <h1 class="entry-title"><a href="/blog/2015/07/15/interactive-audience-analytics-with-spark-and-hyperloglog/">Interactive Audience Analytics With Spark and HyperLogLog</a></h1>
-    
-    
-      <p class="meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2015-07-15T19:07:44-07:00" pubdate data-updated="true">Jul 15<span>th</span>, 2015</time>
-        
-           | <a href="/blog/2015/07/15/interactive-audience-analytics-with-spark-and-hyperloglog/#disqus_thread"
-             data-disqus-identifier="http://eugenezhulenev.com/blog/2015/07/15/interactive-audience-analytics-with-spark-and-hyperloglog/">Comments</a>
-        
-      </p>
-    
-  </header>
-
-
-  <div class="entry-content"><p>At <a href="http://collective.com">Collective</a> we are working not only on cool things like 
-<a href="/blog/2015/06/10/2015-06-10-feature-engineering-at-scale">Machine Learning and Predictive Modeling</a>, 
-but also on reporting that can be tedious and boring. However at our scale even simple reporting 
-application can become challenging engineering problem. This post is based on talk that 
-I gave at <a href="http://www.meetup.com/ny-scala/events/223751768/">NY-Scala Meetup</a>. Slides are available <a href="/talks/interactive-audience-analytics/">here</a>.</p>
-
-<blockquote>
-  <p>Example application is available on github: <a href="https://github.com/collectivemedia/spark-hyperloglog">https://github.com/collectivemedia/spark-hyperloglog</a></p>
-</blockquote>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2015/07/15/interactive-audience-analytics-with-spark-and-hyperloglog/">Read on &rarr;</a>
-    </footer>
-  
-
-
-    </article>
-  
-  
-    <article>
-      
-  <header>
-    
-      <h1 class="entry-title"><a href="/blog/2015/06/10/feature-engineering-at-scale/">Feature Engineering at Scale With Spark</a></h1>
-    
-    
-      <p class="meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2015-06-10T20:02:45-07:00" pubdate data-updated="true">Jun 10<span>th</span>, 2015</time>
-        
-           | <a href="/blog/2015/06/10/feature-engineering-at-scale/#disqus_thread"
-             data-disqus-identifier="http://eugenezhulenev.com/blog/2015/06/10/feature-engineering-at-scale/">Comments</a>
-        
-      </p>
-    
-  </header>
-
-
-  <div class="entry-content"><blockquote>
-  <p>Check Model Matrix <a href="http://collectivemedia.github.io/modelmatrix/">Website</a> and <a href="https://github.com/collectivemedia/modelmatrix">Github project</a>.</p>
-</blockquote>
-
-<p>At <a href="http://collective.com">Collective</a> we are in programmatic advertisement business, it means that all our
-advertisement decisions (what ad to show, to whom and at what time) are driven by models. We do a lot of 
-machine learning, build thousands predictive models and use them to make millions decision per second.</p>
-
-<h4 id="how-do-we-get-the-most-out-of-our-data-for-predictive-modeling">How do we get the most out of our data for predictive modeling?</h4>
-
-<p>Success of all Machine Learning algorithms depends on data that you put into it, the better the features you choose, the
-better the results you will achieve.</p>
-
-<blockquote>
-  <p>Feature Engineering is the process of using domain knowledge of the data to create features that make machine learning algorithms work better.</p>
-</blockquote>
-
-<p>In Ad-Tech it’s finite pieces of information about users that we can put into our models, and it’s 
-almost the same across all companies in industry, we don’t have access to any anonymous data
-like real name and age, interests on Facebook etc. It really matter how creative you are to get maximum from the data you have,
-and how fast you can iterate and test new idea.</p>
-
-<p>In 2014 Collective data science team published <a href="http://arxiv.org/abs/1402.6076">Machine Learning at Scale</a> paper that
-describes our approach and trade-offs for audience optimization. In 2015 we solve the same problems, but
-using new technologies (Spark and Spark MLLib) at even bigger scale. I want to show the tool that I built specifically 
-to handle feature engineering/selection problem, and which is open sources now.</p>
-
-<h2 id="model-matrix">Model Matrix</h2>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2015/06/10/feature-engineering-at-scale/">Read on &rarr;</a>
-    </footer>
-  
-
-
-    </article>
-  
-  
-    <article>
-      
-  <header>
-    
-      <h1 class="entry-title"><a href="/blog/2014/11/20/twitter-analytics-with-spark/">Building Twitter Live Stream Analytics With Spark and Cassandra</a></h1>
-    
-    
-      <p class="meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2014-11-20T17:01:15-08:00" pubdate data-updated="true">Nov 20<span>th</span>, 2014</time>
-        
-           | <a href="/blog/2014/11/20/twitter-analytics-with-spark/#disqus_thread"
-             data-disqus-identifier="http://eugenezhulenev.com/blog/2014/11/20/twitter-analytics-with-spark/">Comments</a>
-        
-      </p>
-    
-  </header>
-
-
-  <div class="entry-content"><blockquote>
-  <p>This is repost of my article from <a href="http://io.pellucid.com/blog/building-twitter-live-stream-analytics-with-spark-and-cassandra">Pellucid Tech Blog</a></p>
-</blockquote>
-
-<h3 id="background">Background</h3>
-
-<p>At <a href="http://pellucid.com">Pellucid Analytics</a> we we are building a platform that
-automates and simplifies the creation of data-driven chartbooks, so that it takes
-minutes instead of hours to get from raw data to powerful visualizations and compelling stories.</p>
-
-<p>One of industries we are focusing on is Investment Banking. We are helping IB advisory
-professionals build pitch-books, and provide them with analytical and quantitative support
-to sell their ideas. Comparable Companies Analysis is central to this business.</p>
-
-<blockquote>
-  <p>Comparable company analysis starts with establishing a peer group consisting of similar companies of similar size in the same industry and region.</p>
-</blockquote>
-
-<p>The problem we are faced with is finding a scalable solution to establish a peer group for any chosen company.</p>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2014/11/20/twitter-analytics-with-spark/">Read on &rarr;</a>
-    </footer>
-  
-
-
-    </article>
-  
-  
-    <article>
-      
-  <header>
-    
-      <h1 class="entry-title"><a href="/blog/2014/11/14/stock-price-prediction-with-big-data-and-machine-learning/">Stock Price Prediction With Big Data and Machine Learning</a></h1>
-    
-    
-      <p class="meta">
-        
-
-
-
-
-
-
-
-
-  
-
-
-<time datetime="2014-11-14T18:03:35-08:00" pubdate data-updated="true">Nov 14<span>th</span>, 2014</time>
-        
-           | <a href="/blog/2014/11/14/stock-price-prediction-with-big-data-and-machine-learning/#disqus_thread"
-             data-disqus-identifier="http://eugenezhulenev.com/blog/2014/11/14/stock-price-prediction-with-big-data-and-machine-learning/">Comments</a>
-        
-      </p>
-    
-  </header>
-
-
-  <div class="entry-content"><p>Apache Spark and Spark MLLib for building price movement prediction model from order log data.</p>
-
-<blockquote>
-  <p>The code for this application app can be found on <a href="https://github.com/ezhulenev/orderbook-dynamics">Github</a></p>
-</blockquote>
-
-<h3 id="synopsis">Synopsis</h3>
-
-<p>This post is based on <a href="https://raw.github.com/ezhulenev/scala-openbook/master/assets/Modeling-high-frequency-limit-order-book-dynamics-with-support-vector-machines.pdf">Modeling high-frequency limit order book dynamics with support vector machines</a> paper.
-Roughly speaking I’m implementing ideas introduced in this paper in scala with <a href="https://spark.apache.org/">Spark</a> and <a href="https://spark.apache.org/mllib/">Spark MLLib</a>.
-Authors are using sampling, I’m going to use full order log from <a href="http://www.nyxdata.com/Data-Products/NYSE-OpenBook-History">NYSE</a> (sample data is available from <a href="ftp://ftp.nyxdata.com/Historical%20Data%20Samples/TAQ%20NYSE%20OpenBook/">NYSE FTP</a>), just because
-I can easily do it with Spark. Instead of using SVM, I’m going to use <a href="http://spark.apache.org/docs/latest/mllib-decision-tree.html">Decision Tree</a> algorithm for classification,
-because in Spark MLLib it supports multiclass classification out of the box.</p>
-
-<p>If you want to get deep understanding of the problem and proposed solution, you need to read the paper.
-I’m going to give high level overview of the problem in less academic language, in one or two paragraphs.</p>
-
-<blockquote>
-  <p>Predictive modelling is the process by which a model is created or chosen to try to best predict the probability of an outcome.</p>
-</blockquote>
-
-</div>
-  
-  
-    <footer>
-      <a rel="full-article" href="/blog/2014/11/14/stock-price-prediction-with-big-data-and-machine-learning/">Read on &rarr;</a>
-    </footer>
-  
-
-
-    </article>
-  
-  
-    <article>
-      
-  <header>
-    
       <h1 class="entry-title"><a href="/blog/2014/04/01/scalaz-stream-concurrent-process/">Scalaz-Stream: Feed `Process` Through the Given Effectful `Channel` Concurrently</a></h1>
     
     
@@ -551,6 +155,7 @@ I’m going to give high level overview of the problem in less academic language
 
 <time datetime="2014-04-01T19:03:03-07:00" pubdate data-updated="true">Apr 1<span>st</span>, 2014</time>
         
+           
            | <a href="/blog/2014/04/01/scalaz-stream-concurrent-process/#disqus_thread"
              data-disqus-identifier="http://eugenezhulenev.com/blog/2014/04/01/scalaz-stream-concurrent-process/">Comments</a>
         
@@ -584,14 +189,14 @@ and in following example all computation steps will run consecutively.</p>
    
 <form action="https://www.google.com/search" method="get">
   <fieldset role="search">
-    <input type="hidden" name="q" value="site:eugenezhulenev.com" />
+    <input type="hidden" name="q" value="site:ezhulenev.com" />
     <input class="search" type="text" name="q" results="0" placeholder="Search"/>
   </fieldset>
 </form>
   
   
     <section>
-  <h1>Recent Posts</h1>
+  <h1>Selected Posts</h1>
   <ul id="recent_posts">
     
       <li class="post">
@@ -599,19 +204,7 @@ and in following example all computation steps will run consecutively.</p>
       </li>
     
       <li class="post">
-        <a href="/blog/2015/09/16/spark-ml-for-big-and-small-data/">Optimizing Spark Machine Learning for Small Data</a>
-      </li>
-    
-      <li class="post">
-        <a href="/blog/2015/09/09/audience-modeling-with-spark-ml-pipelines/">Audience Modeling With Spark ML Pipelines</a>
-      </li>
-    
-      <li class="post">
-        <a href="/blog/2015/07/15/interactive-audience-analytics-with-spark-and-hyperloglog/">Interactive Audience Analytics With Spark and HyperLogLog</a>
-      </li>
-    
-      <li class="post">
-        <a href="/blog/2015/06/10/feature-engineering-at-scale/">Feature Engineering at Scale With Spark</a>
+        <a href="/blog/2014/04/01/scalaz-stream-concurrent-process/">Scalaz-Stream: Feed `Process` Through the Given Effectful `Channel` Concurrently</a>
       </li>
     
   </ul>
@@ -619,31 +212,15 @@ and in following example all computation steps will run consecutively.</p>
 
 <section>
   <h1>GitHub Repos</h1>
-  <ul id="gh_repos">
-    <li class="loading">Status updating&#8230;</li>
+  <p>I work on XLA, an open-source ML compiler that started at Google. I’m its top individual contributor by commit count.</p>
+  <ul>
+    <li><a href="https://github.com/openxla/xla">XLA</a> &middot; <a href="https://github.com/openxla/xla/graphs/contributors" aria-label="XLA contributors">Contributors</a></li>
+    <li><a href="https://github.com/tensorflow/tensorflow">TensorFlow</a> &middot; <a href="https://github.com/tensorflow/tensorflow/graphs/contributors" aria-label="TensorFlow contributors">Contributors</a></li>
   </ul>
+  <p>I build compilers and runtimes that speed up AI training and inference.</p>
   
   <a href="https://github.com/ezhulenev">@ezhulenev</a> on GitHub
   
-  <script type="text/javascript">
-    $(document).ready(function(){
-        if (!window.jXHR){
-            var jxhr = document.createElement('script');
-            jxhr.type = 'text/javascript';
-            jxhr.src = '/javascripts/libs/jXHR.js';
-            var s = document.getElementsByTagName('script')[0];
-            s.parentNode.insertBefore(jxhr, s);
-        }
-
-        github.showRepos({
-            user: 'ezhulenev',
-            count: 0,
-            skip_forks: true,
-            target: '#gh_repos'
-        });
-    });
-  </script>
-  <script src="/javascripts/github.js" type="text/javascript"> </script>
 </section>
 
 
@@ -657,7 +234,7 @@ and in following example all computation steps will run consecutively.</p>
     </div>
   </div>
   <footer role="contentinfo"><p>
-  Copyright &copy; 2019 - Eugene Zhulenev -
+  Copyright &copy; 2026 - Eugene Zhulenev -
   <span class="credit">Powered by <a href="http://octopress.org">Octopress</a></span>
 </p>
 

@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: 
 
-Sitemap: http://eugenezhulenev.com/sitemap.xml 
+Sitemap: https://ezhulenev.com/sitemap.xml 

@@ -2,9 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 
   <title><![CDATA[Category: Type Level Programming | Eugene Zhulenev]]></title>
-  <link href="http://eugenezhulenev.com/blog/categories/type-level-programming/atom.xml" rel="self"/>
-  <link href="http://eugenezhulenev.com/"/>
-  <updated>2019-01-01T15:36:44-08:00</updated>
+  <link href="https://ezhulenev.com/blog/categories/type-level-programming/atom.xml" rel="self"/>
+  <link href="https://ezhulenev.com/"/>
+  <updated>2026-12-02T15:24:02-08:00</updated>
   <id>http://eugenezhulenev.com/</id>
   <author>
     <name><![CDATA[Eugene Zhulenev]]></name>
@@ -15,7 +15,7 @@
   
   <entry>
     <title type="html"><![CDATA[Type-Level Instant Insanity in Scala]]></title>
-    <link href="http://eugenezhulenev.com/blog/2017/04/26/type-level-instant-insanity-in-scala/"/>
+    <link href="https://ezhulenev.com/blog/2017/04/26/type-level-instant-insanity-in-scala/"/>
     <updated>2017-04-26T10:15:16-07:00</updated>
     <id>http://eugenezhulenev.com/blog/2017/04/26/type-level-instant-insanity-in-scala</id>
     <content type="html"><![CDATA[<blockquote>

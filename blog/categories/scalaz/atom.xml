@@ -2,9 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 
   <title><![CDATA[Category: Scalaz | Eugene Zhulenev]]></title>
-  <link href="http://eugenezhulenev.com/blog/categories/scalaz/atom.xml" rel="self"/>
-  <link href="http://eugenezhulenev.com/"/>
-  <updated>2019-01-01T15:36:44-08:00</updated>
+  <link href="https://ezhulenev.com/blog/categories/scalaz/atom.xml" rel="self"/>
+  <link href="https://ezhulenev.com/"/>
+  <updated>2026-12-02T15:24:02-08:00</updated>
   <id>http://eugenezhulenev.com/</id>
   <author>
     <name><![CDATA[Eugene Zhulenev]]></name>
@@ -15,7 +15,7 @@
   
   <entry>
     <title type="html"><![CDATA[Scalaz-Stream: Feed `Process` Through the Given Effectful `Channel` Concurrently]]></title>
-    <link href="http://eugenezhulenev.com/blog/2014/04/01/scalaz-stream-concurrent-process/"/>
+    <link href="https://ezhulenev.com/blog/2014/04/01/scalaz-stream-concurrent-process/"/>
     <updated>2014-04-01T19:03:03-07:00</updated>
     <id>http://eugenezhulenev.com/blog/2014/04/01/scalaz-stream-concurrent-process</id>
     <content type="html"><![CDATA[<p>Let’s assume that we have some input process, and want to run some ‘heavy computation’ on each element.
